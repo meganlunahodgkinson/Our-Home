@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Home</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f5f0e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Our Home">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #5c6b4f;
+  --sage-light: #8a9e79;
+  --sage-pale: #d4dcc9;
+  --beige: #f5f0e8;
+  --beige-mid: #ede6d8;
+  --beige-dark: #d4c9b0;
+  --warm-white: #faf8f4;
+  --text-dark: #2c2c27;
+  --text-mid: #6b6b5e;
+  --text-light: #9e9e8e;
+  --megan: #7a8c6e;
+  --eddie: #8b7355;
+  --together: #9e8a6b;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 4px 24px rgba(44,44,39,0.08);
+  --shadow-sm: 0 2px 12px rgba(44,44,39,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--beige);
+  color: var(--text-dark);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: rgba(250,248,244,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--beige-dark);
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 10px 0 24px;
+  z-index: 100;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; padding: 4px 12px; border-radius: 12px;
+  transition: all 0.2s; border: none; background: none;
+  color: var(--text-light); font-size: 10px; font-family: 'DM Sans', sans-serif;
+}
+.nav-item.active { color: var(--sage); }
+.nav-item svg { width: 22px; height: 22px; }
+
+/* SCREENS */
+.screen { display: none; padding: 0 0 90px; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* HEADER */
+.header {
+  padding: 60px 20px 20px;
+  background: linear-gradient(180deg, var(--warm-white) 0%, var(--beige) 100%);
+}
+.header-greeting { font-size: 13px; color: var(--text-light); font-weight: 400; letter-spacing: 0.5px; }
+.header-title { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--text-dark); line-height: 1.1; }
+.header-sub { font-size: 13px; color: var(--text-mid); margin-top: 4px; }
+
+/* CARDS */
+.card {
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin: 0 16px 12px;
+}
+.card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-light); margin-bottom: 14px;
+}
+.card-heading {
+  font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;
+}
+
+/* SECTION LABEL */
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-light);
+  padding: 20px 20px 8px;
+}
+
+/* CHIPS */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
+}
+.chip-megan { background: rgba(122,140,110,0.15); color: var(--megan); }
+.chip-eddie { background: rgba(139,115,85,0.15); color: var(--eddie); }
+.chip-together { background: rgba(158,138,107,0.15); color: var(--together); }
+
+/* CHECKLIST ITEMS */
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid var(--beige-mid);
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; padding-bottom: 0; }
+.check-box {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--beige-dark);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.check-box.done { background: var(--sage); border-color: var(--sage); }
+.check-box.done svg { display: block; }
+.check-box svg { display: none; width: 12px; height: 12px; }
+.check-label { font-size: 14px; color: var(--text-dark); flex: 1; line-height: 1.3; }
+.check-label.done { color: var(--text-light); text-decoration: line-through; }
+.check-who { flex-shrink: 0; }
+
+/* HABIT PROGRESS */
+.habit-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--beige-mid); cursor: pointer;
+}
+.habit-row:last-child { border-bottom: none; }
+.habit-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--beige-mid); display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.habit-info { flex: 1; }
+.habit-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.habit-sub { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+.habit-toggle {
+  width: 44px; height: 26px; border-radius: 13px; background: var(--beige-dark);
+  position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+}
+.habit-toggle.on { background: var(--sage); }
+.habit-knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: white; transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.habit-toggle.on .habit-knob { transform: translateX(18px); }
+
+/* WEEKLY SCHEDULE */
+.day-row {
+  display: grid; grid-template-columns: 60px 1fr 1fr 80px;
+  gap: 8px; align-items: start; padding: 10px 0;
+  border-bottom: 1px solid var(--beige-mid);
+}
+.day-row:last-child { border-bottom: none; }
+.day-label { font-size: 12px; font-weight: 600; color: var(--text-mid); padding-top: 2px; }
+.day-label.today { color: var(--sage); }
+.day-cell { font-size: 12px; color: var(--text-mid); line-height: 1.4; }
+.day-together { font-size: 12px; color: var(--together); font-weight: 500; }
+.day-col-header {
+  display: grid; grid-template-columns: 60px 1fr 1fr 80px;
+  gap: 8px; padding: 0 0 6px; border-bottom: 1px solid var(--beige-dark); margin-bottom: 2px;
+}
+.day-col-header span { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-light); }
+
+/* PROGRESS RING */
+.progress-ring-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.progress-ring { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--beige-mid); stroke-width: 5; }
+.ring-fill { fill: none; stroke: var(--sage); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+
+/* OVERVIEW GRID */
+.overview-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 12px;
+}
+.overview-card {
+  background: var(--warm-white); border-radius: var(--radius-sm);
+  padding: 16px; box-shadow: var(--shadow-sm); cursor: pointer;
+}
+.overview-card-icon { font-size: 22px; margin-bottom: 8px; }
+.overview-card-title { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: var(--text-light); text-transform: uppercase; }
+.overview-card-value { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-dark); margin-top: 2px; }
+.overview-card-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+/* FILTER TABS */
+.filter-tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 0;
+  scrollbar-width: none; margin-bottom: 12px;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+.filter-tab {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+  cursor: pointer; border: none; font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white); color: var(--text-mid); box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.filter-tab.active { background: var(--sage); color: white; }
+
+/* COMING UP */
+.event-row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 0;
+  border-bottom: 1px solid var(--beige-mid);
+}
+.event-row:last-child { border-bottom: none; }
+.event-date {
+  width: 42px; height: 42px; border-radius: 12px; background: var(--sage-pale);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.event-date-num { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--sage); line-height: 1; }
+.event-date-mon { font-size: 9px; font-weight: 600; text-transform: uppercase; color: var(--sage-light); }
+.event-info { flex: 1; }
+.event-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.event-sub { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+.event-tag { font-size: 11px; color: var(--text-light); flex-shrink: 0; }
+
+/* PERSON FILTER */
+.person-filter {
+  display: flex; gap: 8px; padding: 0 16px; margin-bottom: 12px;
+}
+.person-pill {
+  flex: 1; padding: 8px; border-radius: 12px; text-align: center; font-size: 12px;
+  font-weight: 500; cursor: pointer; border: 2px solid transparent;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.person-pill-megan { background: rgba(122,140,110,0.1); color: var(--megan); }
+.person-pill-megan.active { border-color: var(--megan); }
+.person-pill-eddie { background: rgba(139,115,85,0.1); color: var(--eddie); }
+.person-pill-eddie.active { border-color: var(--eddie); }
+.person-pill-all { background: var(--beige-mid); color: var(--text-mid); }
+.person-pill-all.active { border-color: var(--beige-dark); }
+
+/* BUTTONS */
+.btn-primary {
+  background: var(--sage); color: white; border: none; border-radius: 14px;
+  padding: 14px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; width: 100%; transition: opacity 0.2s;
+}
+.btn-primary:active { opacity: 0.8; }
+.btn-ghost {
+  background: none; color: var(--text-mid); border: 1.5px solid var(--beige-dark);
+  border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; cursor: pointer; width: 100%;
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: var(--text-dark); color: white; padding: 10px 20px;
+  border-radius: 20px; font-size: 13px; z-index: 200;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* STREAK */
+.streak-dots { display: flex; gap: 6px; margin-top: 10px; }
+.streak-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 10px;
+}
+.streak-dot.done { background: var(--sage); color: white; }
+.streak-dot.miss { background: var(--beige-mid); color: var(--text-light); }
+
+/* PERSON AVATAR */
+.avatar-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0;
+}
+.avatar-m { background: rgba(122,140,110,0.2); color: var(--megan); }
+.avatar-e { background: rgba(139,115,85,0.2); color: var(--eddie); }
+
+/* INCENTIVE CARD */
+.incentive-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+}
+.incentive-card {
+  background: var(--beige-mid); border-radius: var(--radius-sm); padding: 12px;
+}
+.incentive-name { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); }
+.incentive-reward { font-size: 13px; font-weight: 500; color: var(--text-dark); margin-top: 4px; }
+.incentive-emoji { font-size: 18px; }
+.nav-item { padding: 4px 6px !important; }
+.seg { display:flex; gap:6px; margin:0 16px 12px; background:var(--beige-mid); padding:4px; border-radius:14px; }
+.seg button { flex:1; border:none; background:none; padding:9px; border-radius:11px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--text-mid); cursor:pointer; }
+.seg button.on { background:var(--warm-white); color:var(--sage); box-shadow:var(--shadow-sm); }
+.week-nav { display:flex; align-items:center; justify-content:space-between; margin:0 16px 10px; font-size:13px; color:var(--text-mid); }
+.week-nav button { border:none; background:var(--warm-white); width:34px; height:34px; border-radius:50%; font-size:16px; color:var(--sage); cursor:pointer; box-shadow:var(--shadow-sm); }
+.day-card { background:var(--warm-white); border-radius:var(--radius-sm); margin:0 16px 10px; padding:12px 14px; box-shadow:var(--shadow-sm); }
+.day-card.today { outline:2px solid var(--sage-pale); }
+.day-card-head { font-size:12px; font-weight:600; color:var(--text-mid); margin-bottom:6px; }
+.day-card.today .day-card-head { color:var(--sage); }
+.slot { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--beige-mid); cursor:pointer; }
+.slot-k { width:22px; font-size:10px; font-weight:600; color:var(--text-light); text-transform:uppercase; }
+.slot-v { flex:1; font-size:14px; color:var(--text-dark); }
+.slot-v.empty { color:var(--beige-dark); }
+.row-btns { display:flex; gap:8px; margin:0 16px 12px; }
+.row-btns button { flex:1; }
+.add-row { display:flex; gap:8px; margin-bottom:12px; }
+.add-row input, .field { flex:1; padding:12px; border-radius:12px; border:1.5px solid var(--beige-dark); background:var(--beige); font-family:inherit; font-size:14px; width:100%; color:var(--text-dark); }
+.add-row button { border:none; background:var(--sage); color:#fff; border-radius:12px; padding:0 16px; font-size:18px; cursor:pointer; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.tchip { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:20px; background:var(--sage-pale); color:var(--sage); font-size:12px; font-weight:500; cursor:pointer; }
+.tchip i { font-style:normal; opacity:.55; padding-left:2px; }
+.recipe-row { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--beige-mid); cursor:pointer; }
+.recipe-row:last-child { border-bottom:none; }
+.recipe-dot { width:38px; height:38px; border-radius:12px; background:var(--sage-pale); display:flex; align-items:center; justify-content:center; font-size:17px; }
+.sheet-bg { position:fixed; inset:0; background:rgba(44,44,39,.35); z-index:300; display:none; align-items:flex-end; justify-content:center; }
+.sheet-bg.open { display:flex; }
+.sheet { background:var(--warm-white); width:100%; max-width:430px; border-radius:24px 24px 0 0; padding:20px 18px 32px; max-height:82vh; overflow-y:auto; }
+.sheet h3 { font-family:'DM Serif Display',serif; font-size:22px; font-weight:400; margin-bottom:12px; }
+.sheet .field { margin-bottom:8px; }
+textarea.field { min-height:110px; resize:vertical; }
+.ing { font-size:14px; padding:6px 0; border-bottom:1px solid var(--beige-mid); }
+
+.ico{width:20px;height:20px;fill:none;stroke:var(--sage);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{display:inline-flex;flex-shrink:0}
+.overview-card-icon .ico{width:22px;height:22px}
+.habit-icon .ico,.recipe-dot .ico{width:18px;height:18px}
+.ico-wrap{width:20px;display:flex;flex-shrink:0}
+.incentive-emoji{margin:6px 0 2px}
+.event-tag{text-transform:capitalize}
+.x{color:var(--text-light);padding:0 4px;cursor:pointer;font-size:18px;line-height:1}
+.tchip.sel{background:var(--sage);color:#fff}
+.check-line{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0 14px;color:var(--text-mid)}
+.sum-row{display:flex;gap:10px;margin-bottom:14px}
+.sum{flex:1;background:var(--beige-mid);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;color:var(--text-dark)}
+.sum span{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-light)}
+.overdue{color:#a0624a !important}
+.bad{font-size:11px}
+.tchip.soon{background:#b9855f;color:#fff}
+.header{position:relative}
+.sync-dot{position:absolute;top:64px;right:22px;width:9px;height:9px;border-radius:50%;background:#c9c2b0}
+.sync-dot.ok{background:var(--sage-light)}
+.sync-dot.busy{background:#d9b872}
+#login{display:none;position:fixed;inset:0;z-index:999;background:var(--beige);align-items:center;justify-content:center;padding:24px}
+#login .box{width:100%;max-width:340px}
+#login h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:34px;margin-bottom:6px}
+#login p{font-size:13px;color:var(--text-light);margin-bottom:20px}
+#login .field{margin-bottom:10px}
+#login-err{font-size:12px;color:#a0624a;min-height:18px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCREEN: HOME -->
+<div class="screen active" id="screen-home">
+  <div class="header">
+    <span id="sync-dot" class="sync-dot off"></span>
+    <div class="header-greeting" id="greeting-text">Good morning</div>
+    <div class="header-title" id="home-name">Megan</div>
+    <div class="header-sub" id="today-date"></div>
+  </div>
+
+  <!-- Today's summary cards -->
+  <div class="overview-grid">
+    <div class="overview-card" onclick="switchScreen('chores')">
+      <div class="overview-card-icon"><span class="ic" data-ic="clipboard"></span></div>
+      <div class="overview-card-title">Chores</div>
+      <div class="overview-card-value" id="chores-done-count">0/5</div>
+      <div class="overview-card-sub">today's tasks</div>
+    </div>
+    <div class="overview-card" onclick="switchScreen('habits')">
+      <div class="overview-card-icon"><span class="ic" data-ic="check"></span></div>
+      <div class="overview-card-title">Habits</div>
+      <div class="overview-card-value" id="habits-done-count">0/7</div>
+      <div class="overview-card-sub">non-negotiables</div>
+    </div>
+    <div class="overview-card" onclick="switchScreen('schedule')">
+      <div class="overview-card-icon"><span class="ic" data-ic="calendar"></span></div>
+      <div class="overview-card-title">Today</div>
+      <div class="overview-card-value" id="today-day-label">Tue</div>
+      <div class="overview-card-sub" id="today-schedule-hint">Date night</div>
+    </div>
+    <div class="overview-card" onclick="switchScreen('events')">
+      <div class="overview-card-icon"><span class="ic" data-ic="heart"></span></div>
+      <div class="overview-card-title">Coming up</div>
+      <div class="overview-card-value" id="next-event-days">None</div>
+      <div class="overview-card-sub" id="next-event-name">no events saved</div>
+    </div>
+  </div>
+
+  <!-- Who are you -->
+  <div class="card">
+    <div class="card-title">Viewing as</div>
+    <div class="person-filter" style="padding:0;margin-bottom:0;">
+      <button class="person-pill person-pill-megan active" id="pill-megan" onclick="setPerson('megan')">Megan</button>
+      <button class="person-pill person-pill-eddie" id="pill-eddie" onclick="setPerson('eddie')">Eddie</button>
+    </div>
+  </div>
+
+  <div class="card" id="home-rem-card">
+    <div class="card-title">Reminders today</div>
+    <div id="home-rems"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tasks</div>
+    <div id="home-tasks"></div>
+    <div class="add-row" style="margin-top:12px;margin-bottom:0">
+      <input id="task-in" placeholder="Add a task" onkeydown="if(event.key==='Enter')taskAdd()">
+      <select id="task-who" class="field" style="flex:0 0 92px;width:92px;padding:12px 8px"><option value="shared">Shared</option><option value="me">Mine</option></select>
+      <button onclick="taskAdd()">+</button>
+    </div>
+  </div>
+
+  <!-- Today's focus -->
+  <div class="card">
+    <div class="card-title">Today's daily habits</div>
+    <div id="home-habits-preview"></div>
+  </div>
+
+  <div class="card" id="home-soon-card" style="display:none;cursor:pointer;" onclick="recMode='have';mealTabSet('recipes');switchScreen('meals')">
+    <div class="card-title">Use soon</div>
+    <div id="home-soon"></div>
+  </div>
+
+  <div class="card" onclick="switchScreen('meals')" style="cursor:pointer;">
+    <div class="card-title">Today's meals</div>
+    <div id="home-meals"></div>
+  </div>
+
+  <!-- Weekly planning reminder -->
+  <div class="card" style="background: linear-gradient(135deg, #5c6b4f 0%, #7a8c6e 100%); color: white;" id="sunday-card" onclick="switchScreen('plan')">
+    <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Weekly</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:4px;">Sunday planning</div>
+    <div style="font-size:13px;opacity:0.8;">Check in together and plan the week</div>
+  </div>
+</div>
+
+<!-- SCREEN: CHORES -->
+<div class="screen" id="screen-chores">
+  <div class="header">
+    <div class="header-greeting">Keep it tidy</div>
+    <div class="header-title">Chores</div>
+  </div>
+
+  <div class="person-filter">
+    <button class="person-pill person-pill-all active" id="chore-filter-all" onclick="filterChores('all')">All</button>
+    <button class="person-pill person-pill-megan" id="chore-filter-megan" onclick="filterChores('megan')">Megan</button>
+    <button class="person-pill person-pill-eddie" id="chore-filter-eddie" onclick="filterChores('eddie')">Eddie</button>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterChoreFreq('daily', this)">Daily</button>
+    <button class="filter-tab" onclick="filterChoreFreq('2-3days', this)">Every 2 to 3 days</button>
+    <button class="filter-tab" onclick="filterChoreFreq('weekly', this)">Weekly</button>
+    <button class="filter-tab" onclick="filterChoreFreq('fortnightly', this)">Fortnightly</button>
+  </div>
+  <div id="dom-banner"></div>
+
+  <div class="card">
+    <div id="chore-list"></div>
+  </div>
+</div>
+
+<!-- SCREEN: HABITS -->
+<div class="screen" id="screen-habits">
+  <div class="header">
+    <div class="header-greeting">Small steps, big life</div>
+    <div class="header-title">Daily habits</div>
+  </div>
+
+  <!-- Progress ring -->
+  <div class="card" style="display:flex;align-items:center;gap:20px;">
+    <div class="progress-ring-wrap">
+      <svg width="80" height="80" class="progress-ring">
+        <circle class="ring-bg" cx="40" cy="40" r="34"/>
+        <circle class="ring-fill" cx="40" cy="40" r="34" id="habit-ring"
+          stroke-dasharray="213.6"
+          stroke-dashoffset="213.6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">Today's score</div>
+      <div class="card-heading" id="habit-score-text">0 of 7</div>
+      <div style="font-size:12px;color:var(--text-light);">non-negotiables done</div>
+      <!-- streak -->
+      <div class="streak-dots" id="streak-dots"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Today's list</div>
+    <div id="habit-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="ch-title">Own habits</div>
+    <div id="chabit-list"></div>
+    <div class="add-row" style="margin-top:12px;margin-bottom:0">
+      <input id="ch-in" placeholder="Add a habit" onkeydown="if(event.key==='Enter')chAdd()"><button onclick="chAdd()">+</button>
+    </div>
+    <div style="font-size:11px;color:var(--text-light);margin-top:8px">Shows for whoever is selected on Home</div>
+  </div>
+
+  <!-- Incentives -->
+  <div class="card">
+    <div class="card-title">Sunday reward</div>
+    <div class="incentive-row">
+      <div class="incentive-card">
+        <div class="incentive-name">Eddie</div>
+        <div class="incentive-emoji"><span class="ic" data-ic="tv"></span></div>
+        <div class="incentive-reward">Watch TV on Sunday</div>
+      </div>
+      <div class="incentive-card">
+        <div class="incentive-name">Megan</div>
+        <div class="incentive-emoji"><span class="ic" data-ic="coffee"></span></div>
+        <div class="incentive-reward">Breakfast on Sunday</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: SCHEDULE -->
+<div class="screen" id="screen-schedule">
+  <div class="header">
+    <div class="header-greeting">Time for what matters</div>
+    <div class="header-title">Our week</div>
+  </div>
+
+  <div id="sched-days"></div>
+
+  <div class="section-label">Protected personal time</div>
+  <div class="card">
+    <div class="check-item">
+      <div class="avatar avatar-m">M</div>
+      <div class="check-label">Exercise every weekday morning</div>
+    </div>
+    <div class="check-item">
+      <div class="avatar avatar-e">E</div>
+      <div class="check-label">Running: Mon, Wed, Sat</div>
+    </div>
+    <div class="check-item">
+      <div class="avatar avatar-e">E</div>
+      <div class="check-label">Hobbies and personal interests: Tuesday</div>
+    </div>
+    <div class="check-item">
+      <div class="avatar avatar-m">M</div>
+      <div class="check-label">Hobbies and personal interests: Tuesday</div>
+    </div>
+  </div>
+
+  <div class="section-label">Commitments we protect</div>
+  <div class="card">
+    <div class="check-item">
+      <span class="ic" data-ic="moon"></span>
+      <div class="check-label">Date night every Friday</div>
+    </div>
+    <div class="check-item">
+      <span class="ic" data-ic="coffee"></span>
+      <div class="check-label">Breakfast together every Saturday</div>
+    </div>
+    <div class="check-item">
+      <span class="ic" data-ic="film"></span>
+      <div class="check-label">Movie night every Monday</div>
+    </div>
+    <div class="check-item">
+      <span class="ic" data-ic="compass"></span>
+      <div class="check-label">Prom walk mid-week (Wed/Thu)</div>
+    </div>
+    <div class="check-item">
+      <span class="ic" data-ic="clipboard"></span>
+      <div class="check-label">Weekly planning together on Sunday</div>
+    </div>
+  </div>
+
+  
+</div>
+
+<!-- SCREEN: EVENTS -->
+<div class="screen" id="screen-events">
+  <div class="header">
+    <div class="header-greeting">Things to look forward to</div>
+    <div class="header-title">Coming up</div>
+  </div>
+  <div class="filter-tabs" id="ev-filters"></div>
+  <div class="card">
+    <div id="event-list"></div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="eventForm()">Add event</button>
+    <button class="btn-ghost" style="margin-top:8px;" onclick="eventsExportAll()">Add all to Apple Calendar</button>
+  </div>
+</div>
+
+<!-- SCREEN: IDEAS -->
+<div class="screen" id="screen-ideas">
+  <div class="header">
+    <div class="header-greeting">Dates and adventures</div>
+    <div class="header-title">Ideas</div>
+  </div>
+  <div class="filter-tabs" id="idea-filters"></div>
+  <div class="card">
+    <div id="idea-list"></div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="ideaForm()">Save an idea</button>
+    <button class="btn-ghost" style="margin-top:8px;" onclick="ideaSurprise()">Surprise us</button>
+  </div>
+</div>
+
+<!-- SCREEN: TRIPS -->
+<div class="screen" id="screen-trips">
+  <div id="trips-list-view">
+    <div class="header">
+      <div class="header-greeting">Somewhere new</div>
+      <div class="header-title">Trips</div>
+    </div>
+    <div id="trips-groups"></div>
+    <div class="card"><button class="btn-primary" onclick="tripForm()">Add a trip</button></div>
+  </div>
+  <div id="trip-detail-view" style="display:none;padding-top:56px;"></div>
+</div>
+
+<!-- SCREEN: PLAN -->
+<div class="screen" id="screen-plan">
+  <div class="header">
+    <div class="header-greeting">Sunday check in</div>
+    <div class="header-title">Plan</div>
+  </div>
+  <div id="plan-body"></div>
+</div>
+
+<!-- SCREEN: REMINDERS -->
+<div class="screen" id="screen-reminders">
+  <div class="header">
+    <div class="header-greeting">Routines and appointments</div>
+    <div class="header-title">Reminders</div>
+  </div>
+  <div class="card">
+    <div id="rem-list"></div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="remForm()">Add reminder</button>
+    <button class="btn-ghost" style="margin-top:8px;" onclick="remExportAll()">Add all to Apple Calendar</button>
+  </div>
+</div>
+
+<!-- SCREEN: MAINTENANCE -->
+<div class="screen" id="screen-maintenance">
+  <div class="header">
+    <div class="header-greeting">Keep things running</div>
+    <div class="header-title">Maintenance</div>
+  </div>
+  <div class="card">
+    <div id="mnt-list"></div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="mntForm()">Add item</button>
+  </div>
+</div>
+
+<!-- SCREEN: WISHLIST -->
+<div class="screen" id="screen-wishlist">
+  <div class="header">
+    <div class="header-greeting">For the home</div>
+    <div class="header-title">Wishlist</div>
+  </div>
+  <div class="filter-tabs" id="wl-filters"></div>
+  <div class="card">
+    <div id="wl-list"></div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="wishForm()">Add to wishlist</button>
+  </div>
+</div>
+
+<!-- SCREEN: MEALS -->
+<div class="screen" id="screen-meals">
+  <div class="header">
+    <div class="header-greeting">What's for dinner</div>
+    <div class="header-title">Meals</div>
+  </div>
+  <div class="seg">
+    <button id="mt-plan" class="on" onclick="mealTabSet('plan')">Plan</button>
+    <button id="mt-shop" onclick="mealTabSet('shop')">Shop</button>
+    <button id="mt-recipes" onclick="mealTabSet('recipes')">Recipes</button>
+  </div>
+  <div id="meal-plan"></div>
+  <div id="meal-shop" style="display:none"></div>
+  <div id="meal-recipes" style="display:none"></div>
+</div>
+
+<div class="sheet-bg" id="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="goGroup('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </button>
+  <button class="nav-item" id="nav-daily" onclick="goGroup('daily')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Daily
+  </button>
+  <button class="nav-item" id="nav-meals" onclick="goGroup('meals')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3v7a3 3 0 003 3v8M8 3v7M12 3v18M20 3c-2 2-3 5-3 8h3v10"/></svg>
+    Meals
+  </button>
+  <button class="nav-item" id="nav-together" onclick="goGroup('together')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    Together
+  </button>
+  <button class="nav-item" id="nav-trips" onclick="goGroup('trips')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+    Trips
+  </button>
+  <button class="nav-item" id="nav-house" onclick="goGroup('house')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+    House
+  </button>
+</nav>
+
+
+<div id="login">
+  <form class="box" id="login-form" autocomplete="on">
+    <h1>Our Home</h1>
+    <p>Sign in once on each phone</p>
+    <input class="field" id="login-email" type="email" placeholder="Email" autocomplete="username" required>
+    <input class="field" id="login-pass" type="password" placeholder="Password" autocomplete="current-password" required>
+    <div id="login-err"></div>
+    <button class="btn-primary" id="login-btn" type="submit">Sign in</button>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
